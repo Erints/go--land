@@ -1,0 +1,27 @@
+/* Shared full-screen scroll scenes for the inner pages */
+.scene{position:relative;height:300vh;color:#fff}
+.scene.bg-orange{background:var(--orange)}
+.scene.bg-green{background:var(--green)}
+.scene.bg-basalt{background:var(--basalt)}
+.scene.bg-dusk{background:linear-gradient(#1F2A44,#6B4428)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sl{position:absolute;inset-inline:6vw;top:50%;transform:translateY(-50%);text-align:center;opacity:0;z-index:3;will-change:opacity,transform}
+.sl h1{font-size:clamp(3rem,12vw,8rem);text-shadow:0 6px 0 rgba(0,0,0,.2)}
+.sl .script{font-size:clamp(1.4rem,4vw,2.1rem);color:#F5D88A}
+.sl .big{font-size:clamp(1.6rem,5.5vw,3.2rem);font-weight:900;line-height:1.2;max-width:22ch;margin:0 auto}
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fx .wisp{position:absolute;bottom:-10vh;width:70px;height:180px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 70%);filter:blur(6px);will-change:transform,opacity}
+.fx .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.fx .flame{position:absolute;bottom:0;left:50%;width:160px;height:120px;margin-left:-80px;border-radius:50% 50% 10% 10%/60% 60% 10% 10%;background:radial-gradient(ellipse at 50% 90%,#FFD27A,#E07B24 55%,rgba(224,123,36,0) 75%);animation:flick .6s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(1.08,.92)}}
+.fx .dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid rgba(255,255,255,.5);transition:background .25s,box-shadow .25s}
+.fx .dot.on{background:#F5D88A;border-color:#F5D88A;box-shadow:0 0 22px #F5D88A}
+.fx .bar2{position:absolute;height:6px;margin-top:-3px;background:#F5D88A;transform-origin:0 50%;border-radius:4px;transform:scaleX(0)}
+.trailsvg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+@media (prefers-reduced-motion:reduce){
+  .scene{height:auto;padding:4rem 6vw}
+  .stage{position:relative;height:auto}
+  .sl{position:relative;inset:auto;transform:none!important;opacity:1!important;margin-bottom:2rem}
+  .fx,.trailsvg{display:none}
+}

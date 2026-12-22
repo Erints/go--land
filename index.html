@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GO.Land | Where Golanis Get Together</title>
+<meta name="description" content="GO.Land: bowling, VR arena, laser tag, and a Glatt kosher kitchen and bar in Katzrin, Golan Heights. Birthday parties, bar and bat mitzvahs, corporate events and IDF outings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{
+  --green:#2F5D3A; --gold:#E0A030; --orange:#E07B24; --cream:#F3E9D2; --timber:#6B4428;
+  --basalt:#2E2F33; --vr:#2B5BA8; --laser:#6A3FA0; --paper:#FBF6EA; --muted:#5C5448;
+  --d:'Rubik',system-ui,sans-serif; --s:'Caveat Brush',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--d);background:var(--cream);color:var(--basalt);line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-weight:900;line-height:1.05}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+.script{font-family:var(--s);color:var(--timber);font-size:clamp(1.4rem,4vw,1.9rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.4rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:transform .2s;background:none;font-family:inherit}
+.btn:active{transform:scale(.96)}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 4px 0 #A9541A}
+.btn-g{border-color:currentColor}
+
+/* top bar */
+.bar{position:fixed;top:0;inset-inline:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:.55rem 4vw;background:rgba(243,233,210,.92);backdrop-filter:blur(6px)}
+.brand{display:flex;gap:.5rem;align-items:center;font-weight:900;color:var(--green);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:50%;border:2px solid var(--timber);object-fit:cover}
+.bar .btn{min-height:44px;padding:.5rem 1rem;font-size:.92rem}
+
+/* ====== HERO: bowl the ball ====== */
+.lanehero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;padding:5.5rem 0 2rem;
+  background:radial-gradient(ellipse at 50% -10%,#FFE7A3 0%,rgba(255,231,163,0) 55%),var(--cream)}
+.lanehero .intro{text-align:center;position:relative;z-index:3}
+.lanehero .logo{width:min(380px,72vw);margin:0 auto;border-radius:22px;box-shadow:0 14px 30px rgba(46,47,51,.25);animation:drop .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes drop{from{transform:translateY(-30px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.lanehero h1{font-size:clamp(1.6rem,5vw,2.8rem);margin-top:.8rem}
+.lanehero .tag{font-family:var(--s);color:var(--green);font-size:clamp(1.3rem,4vw,1.8rem)}
+.lane3d{position:relative;margin:1.4rem auto 0;width:min(520px,92vw);height:min(62vh,560px);perspective:700px}
+.lanesurf{position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(107,68,40,.10) 0 2px,transparent 2px 44px),
+  linear-gradient(#E8D2A4,#C49A62);
+  clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:inset 0 0 40px rgba(107,68,40,.35);border-radius:6px}
+.gutter{position:absolute;top:0;bottom:0;width:4%;background:#3B2A1C;opacity:.85}
+.gutter.l{left:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.gutter.r{right:0}
+.arrows{position:absolute;inset-inline:0;top:70%;height:14%;display:flex;justify-content:space-around;align-items:center;pointer-events:none;opacity:.5}
+.arrows i{width:10px;height:10px;background:var(--timber);transform:rotate(45deg);border-radius:2px}
+.pinzone{position:absolute;top:6%;left:0;right:0;height:38%}
+.pin{position:absolute;width:44px;height:74px;transform:translate(-50%,0);transition:transform .7s cubic-bezier(.3,.6,.2,1),opacity .7s;transform-origin:50% 90%}
+.pin .body{position:absolute;inset:0;border-radius:50% 50% 45% 45%/38% 38% 62% 62%;background:linear-gradient(90deg,#E9E4D8,#FFFFFF 40%,#E9E4D8);box-shadow:inset -6px 0 10px rgba(0,0,0,.12),0 6px 8px rgba(0,0,0,.15)}
+.pin .body::before,.pin .body::after{content:"";position:absolute;left:0;right:0;height:10px;background:#C8302C}
+.pin .body::before{top:30%}.pin .body::after{top:44%}
+.pin.down{opacity:.9}
+.ball{position:absolute;left:50%;bottom:4%;width:76px;height:76px;margin-left:-38px;border-radius:50%;cursor:grab;touch-action:none;
+  background:radial-gradient(circle at 34% 28%,#5277B6 0,#1F3A6B 44%,#14244A 100%);box-shadow:inset -8px -10px 16px rgba(0,0,0,.35),0 14px 18px rgba(46,47,51,.35);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .5s;z-index:4}
+.ball::before,.ball::after{content:"";position:absolute;width:10px;height:14px;border-radius:50%;background:#0A1430;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.ball::before{top:18px;left:28px}.ball::after{top:18px;left:42px}
+.ball.hint{animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.flickhint{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-family:var(--s);color:var(--timber);font-size:1.2rem;white-space:nowrap;z-index:5;pointer-events:none}
+.strike{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%) scale(0);font-weight:900;font-size:clamp(2.6rem,11vw,5rem);color:var(--orange);text-shadow:0 4px 0 #A9541A;transition:transform .5s cubic-bezier(.2,1.6,.4,1);z-index:6;white-space:nowrap}
+.strike.show{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:620px;margin:1.2rem auto 0;padding:0 4vw;position:relative;z-index:3}
+.score a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:12px;border:2px dashed var(--timber);font-weight:800;font-size:.82rem;text-decoration:none;color:var(--timber);background:rgba(251,246,234,.6);transition:transform .3s,background .4s,color .4s}
+.score a.lit{background:var(--orange);color:#fff;border-style:solid;border-color:var(--orange);transform:rotate(-2deg) scale(1.04)}
+.score a:nth-child(odd).lit{transform:rotate(2deg) scale(1.04)}
+.roll{display:block;margin:1rem auto 0;position:relative;z-index:3}
+.hero-ctas{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;position:relative;z-index:3}
+
+/* ====== INTRO: word-by-word reveal ====== */
+.wordsec{height:220vh;position:relative;background:var(--basalt);color:var(--cream)}
+.wordsec .pin2{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 7vw}
+.wordsec p{font-size:clamp(1.8rem,5vw,3.6rem);font-weight:900;line-height:1.2;max-width:22ch;text-align:center}
+.wordsec span{opacity:.18;transition:opacity .25s,color .25s}
+.wordsec span.on{opacity:1}
+.wordsec span.hl{color:var(--gold)}
+
+/* ====== ACTIVITY PANELS: animated color backgrounds ====== */
+.panel{min-height:88vh;position:relative;overflow:hidden;display:flex;align-items:center;padding:8vh 7vw;color:#fff}
+.panel .txt{position:relative;z-index:2;max-width:560px}
+.panel h2{font-size:clamp(3rem,11vw,7.5rem);line-height:.95}
+.panel p{font-size:1.1rem;margin-top:1rem;max-width:40ch;opacity:.95}
+.panel .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.panel .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.panel .btn{margin-top:1.4rem;color:#fff;border-color:#fff}
+.p-bowl{background:var(--green)}
+.p-vr{background:var(--vr)}
+.p-laser{background:var(--laser)}
+.p-food{background:var(--orange)}
+.p-party{background:var(--timber)}
+
+/* VR: moving grid */
+.p-vr::before{content:"";position:absolute;inset:-50%;background-image:linear-gradient(rgba(255,255,255,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.18) 2px,transparent 2px);background-size:60px 60px;transform:perspective(400px) rotateX(60deg);animation:grid 4s linear infinite;opacity:.6}
+@keyframes grid{to{background-position:0 60px}}
+/* Laser: sweeping beams */
+.p-laser::before,.p-laser::after{content:"";position:absolute;top:-20%;left:70%;width:4px;height:150%;background:linear-gradient(#E9D7FF,transparent 70%);box-shadow:0 0 16px #C9A6FF;transform-origin:50% 0;animation:sweep 3.2s ease-in-out infinite alternate}
+.p-laser::after{left:85%;animation-delay:-1.6s}
+@keyframes sweep{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+/* Food: rising steam */
+.p-food .steam{position:absolute;bottom:-6%;width:18%;height:70%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.35),transparent 70%);filter:blur(6px);animation:steam 4s ease-out infinite}
+.p-food .steam:nth-child(2){left:70%;animation-delay:-1.3s}
+.p-food .steam:nth-child(3){left:80%;animation-delay:-2.6s;width:12%}
+@keyframes steam{0%{transform:translateY(20%) scaleX(1);opacity:0}30%{opacity:.9}100%{transform:translateY(-60%) scaleX(1.6);opacity:0}}
+/* Bowling: pins drifting */
+.p-bowl .pinart{position:absolute;right:8%;bottom:-8%;width:min(42vw,420px);opacity:.25;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(3deg)}}
+/* Party: confetti dots */
+.p-party .dot{position:absolute;width:12px;height:12px;border-radius:50%;animation:fall 6s linear infinite}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
+.p-party .dot:nth-child(odd){width:8px;height:14px;border-radius:3px}
+
+/* ====== PARTIES: lifting cards ====== */
+.parties{padding:9vh 0;background:var(--cream)}
+.parties h2{font-size:clamp(2.2rem,6vw,4rem)}
+.pgrid{display:grid;gap:18px;margin-top:2rem}
+.pcard{background:var(--paper);border-radius:24px;padding:1.6rem;box-shadow:0 8px 0 rgba(107,68,40,.2);border:2px solid rgba(107,68,40,.15);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pcard:hover,.pcard:focus-within,.pcard.tap{transform:translateY(-8px);box-shadow:0 16px 0 rgba(107,68,40,.2)}
+.pcard h3{font-size:1.5rem}
+.pcard ul{margin:.6rem 0 0 1.1rem;color:var(--muted)}
+.pcard .price{font-weight:900;color:var(--orange);font-size:1.2rem;margin-top:.8rem}
+.pcard .note{color:var(--muted);font-size:.92rem}
+
+/* ====== PRICES: chalkboard ====== */
+.board{background:#2F3236;color:#F3F0E6;border-radius:22px;padding:1.8rem 1.3rem;border:10px solid var(--timber);box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 14px 0 rgba(107,68,40,.25)}
+.board h3{font-family:var(--s);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);color:#F5D88A;text-align:center;margin-bottom:1rem}
+.board .r{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dashed rgba(243,240,230,.3);font-weight:600;opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s}
+.board .r.in{opacity:1;transform:none}
+.board .r span:last-child{font-weight:900;color:#F5D88A;white-space:nowrap;direction:ltr;text-align:end}
+.board .foot{margin-top:1rem;text-align:center;color:#CFC6B2;font-size:.92rem}
+.pricewrap{display:grid;gap:2rem;align-items:start}
+
+/* ====== JOIN + FOOTER ====== */
+.join{background:var(--green);color:#fff;padding:9vh 0}
+.join h2{font-size:clamp(2.2rem,6vw,3.8rem)}
+.joinbox{background:var(--paper);color:var(--basalt);border-radius:24px;padding:1.6rem;margin-top:1.6rem;max-width:620px}
+form{display:grid;gap:12px}
+label{display:grid;gap:.3rem;font-weight:700}
+.ck{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}
+.ck input{width:22px;height:22px;margin-top:.2rem}
+input,select{font:400 16px var(--d);padding:.8rem 1rem;border-radius:12px;border:2px solid var(--timber);background:#fff;min-height:48px;width:100%;color:var(--basalt)}
+form .go{font:800 1.05rem var(--d);background:var(--orange);color:#fff;border:0;border-radius:999px;padding:1rem 2rem;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #A9541A}
+#ok{display:none;font-weight:800;color:var(--green)}
+footer{background:var(--basalt);color:#fff;text-align:center;padding:3rem 6vw 6.5rem;display:grid;gap:.7rem;justify-items:center}
+footer h2{font-size:clamp(2rem,6vw,3.4rem)}
+footer a{color:#fff;font-weight:700}
+footer .small{opacity:.85;font-size:.92rem}
+
+/* mobile bottom bar */
+.bottombar{position:fixed;bottom:0;inset-inline:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--basalt);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bottombar a{color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:.92rem;min-height:56px;display:flex;align-items:center;justify-content:center}
+.bottombar .bb{background:var(--orange)}
+.bottombar .wa{background:#25D366}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  .bottombar{display:none}
+  footer{padding-bottom:3rem}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .pricewrap{grid-template-columns:1fr 1fr}
+  .score{grid-template-columns:repeat(10,1fr);max-width:900px}
+  .score a{font-size:.78rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .wordsec{height:auto}
+  .wordsec .pin2{position:relative;height:auto;padding:6rem 7vw}
+  .wordsec span{opacity:1}
+  .rv,.board .r{opacity:1;transform:none}
+  .ball.hint{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="prices.html">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="parties.html">Book a Party</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main id="top">
+
+<!-- ===== HERO: flick the ball into the pins ===== -->
+<section class="lanehero" aria-label="Welcome">
+  <div class="intro">
+    <img class="logo" src="images/logo.jpg" alt="GO.Land logo">
+    <p class="tag">Where Golanis Get Together</p>
+    <h1>The Golan finally has a place to gather.</h1>
+  </div>
+
+  <div class="lane3d" id="lane">
+    <div class="lanesurf"></div>
+    <div class="gutter l"></div><div class="gutter r"></div>
+    <div class="arrows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="strike" id="strike">STRIKE!</div>
+    <div class="pinzone" id="pinzone"></div>
+    <div class="ball hint" id="ball" role="button" tabindex="0" aria-label="Bowling ball. Flick it up, or press Enter to roll."></div>
+    <span class="flickhint" id="flickhint">flick the ball up ↑</span>
+  </div>
+
+  <div class="score" id="score" aria-label="Pins: each one opens a part of the site"></div>
+
+  <div class="hero-ctas">
+    <a class="btn btn-o" href="#join">Book a Party</a>
+    <button class="btn btn-g" id="rollBtn" type="button">Roll the ball</button>
+  </div>
+</section>
+
+<!-- ===== WORD REVEAL ===== -->
+<section class="wordsec" aria-label="About GO.Land">
+  <div class="pin2">
+    <p id="wordtext">Ten bowling lanes, a multiplayer VR arena, a laser tag arena and a Glatt kosher meat kitchen and bar, all under one roof in Katzrin.</p>
+  </div>
+</section>
+
+<!-- ===== ACTIVITY PANELS ===== -->
+<section class="panel p-bowl" id="bowl" aria-label="Bowling">
+  <svg class="pinart" viewBox="0 0 100 200" aria-hidden="true"><path d="M50 4c-10 0-14 12-14 22 0 10-14 22-14 40 0 16 10 26 14 36 3 8-6 22-6 28h40c0-6-9-20-6-28 4-10 14-20 14-36 0-18-14-30-14-40 0-10-4-22-14-22z" fill="#fff"/></svg>
+  <div class="txt rv">
+    <p class="script" style="color:#F5D88A">Pick a lane.</p>
+    <h2>Bowling</h2>
+    <p>Ten modern lanes with electronic scoring. Shoe rental is included in every price, and food and drinks come straight to your lane.</p>
+    <div class="tags"><span>₪40 peak</span><span>₪35 off-peak</span><span>Shoes included</span></div>
+    <a class="btn btn-g" href="bowling.html">See bowling</a>
+  </div>
+</section>
+
+<section class="panel p-vr" id="vr" aria-label="VR Arena">
+  <div class="txt rv">
+    <p class="script" style="color:#CFE0FF">Step inside the game, together.</p>
+    <h2>VR Arena</h2>
+    <p>A shared virtual-reality game you play with your friends. Cooperative missions, head-to-head battles and team adventures. Games are 15 minutes, up to 6 players.</p>
+    <div class="tags"><span>₪45 per person</span><span>Three games ₪110</span><span>Ages 8–99</span></div>
+    <a class="btn btn-g" href="vr.html">See VR Arena</a>
+  </div>
+</section>
+
+<section class="panel p-laser" id="laser" aria-label="Laser Tag">
+  <div class="txt rv">
+    <p class="script" style="color:#E7D9FF">Suit up. Team up. Light it up.</p>
+    <h2>Laser Tag</h2>
+    <p>Professional vests, phasers and electronic scoring. Two levels, real cover and over 17 game modes. Games are 30 minutes, for up to 24 players.</p>
+    <div class="tags"><span>₪45 per person</span><span>Three games ₪110</span><span>Min. height 120 cm</span></div>
+    <a class="btn btn-g" href="laser.html">See Laser Tag</a>
+  </div>
+</section>
+
+<section class="panel p-food" id="food" aria-label="Food and Bar">
+  <span class="steam" aria-hidden="true"></span><span class="steam" aria-hidden="true"></span><span class="steam" aria-hidden="true"></span>
+  <div class="txt rv">
+    <p class="script" style="color:#FFE1B8">Kosher food made for sharing.</p>
+    <h2>Food &amp; Bar</h2>
+    <p>Our Glatt kosher meat kitchen, certified by Moatza Datit Golan, serves the food you actually want on a night out. Adults can enjoy beer and wine at the bar.</p>
+    <div class="tags"><span>Hamburger ₪55</span><span>Hot dog ₪35</span><span>Beer &amp; wine ₪28–33</span></div>
+  </div>
+</section>
+
+<section class="panel p-party" id="party" aria-label="Parties">
+  <span class="dot" style="left:8%;background:#E0A030;animation-delay:-1s"></span>
+  <span class="dot" style="left:22%;background:#F3E9D2;animation-delay:-3s"></span>
+  <span class="dot" style="left:40%;background:#E07B24;animation-delay:-2s"></span>
+  <span class="dot" style="left:58%;background:#2F5D3A;animation-delay:-4.5s"></span>
+  <span class="dot" style="left:76%;background:#2B5BA8;animation-delay:-.5s"></span>
+  <span class="dot" style="left:90%;background:#6A3FA0;animation-delay:-3.6s"></span>
+  <div class="txt rv">
+    <p class="script" style="color:#F5D88A">The party they'll talk about all year.</p>
+    <h2>Parties</h2>
+    <p>We handle the bowling, the games, the food, the drinks and the decorations, in your own reserved party area. Birthdays, bar and bat mitzvahs, corporate events and IDF outings.</p>
+    <div class="tags"><span>Birthday from ₪2,000</span><span>Bar/Bat Mitzvah from ₪6,000</span></div>
+    <a class="btn btn-g" href="parties.html">See party packages</a>
+  </div>
+</section>
+
+<!-- ===== PARTY PACKAGES ===== -->
+<section class="parties" aria-label="Packages">
+  <div class="wrap">
+    <p class="script rv">Your evening, your way.</p>
+    <h2 class="rv">Packages</h2>
+    <div class="pgrid">
+      <div class="pcard rv" tabindex="0"><h3>Birthday Party</h3><p class="note">2 hours, up to 20 children</p><ul><li>1 hour of bowling</li><li>One VR game per child</li><li>A hot dog and fries for each child</li><li>Drinks and decorations</li></ul><p class="price">₪2,000 opening price</p><p class="note">Laser tag for the group: +₪700</p></div>
+      <div class="pcard rv" tabindex="0"><h3>Bar / Bat Mitzvah</h3><p class="note">5 hours, up to 50 children</p><ul><li>2 hours of bowling</li><li>One VR game per child</li><li>A hamburger and fries for each child</li><li>Drinks and decorations</li></ul><p class="price">₪6,000 opening price</p><p class="note">Laser tag for the group: +₪1,750</p></div>
+      <div class="pcard rv" tabindex="0"><h3>Corporate Event</h3><p class="note">2 hours, up to 10 adults</p><ul><li>1 hour of bowling</li><li>A laser tag game per person</li><li>A hamburger and two large sodas each</li></ul><p class="price">₪1,300 opening price</p><p class="note">VR game for the group: +₪375</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICES & HOURS ===== -->
+<section class="parties" id="prices" style="padding-top:2rem">
+  <div class="wrap pricewrap">
+    <div class="rv">
+      <p class="script">No surprises at the door.</p>
+      <h2>Prices &amp; Hours</h2>
+      <p style="color:var(--muted);margin-top:.6rem;max-width:44ch">Everything you can book on the day, with shoes, scoring and service included.</p>
+    </div>
+    <div class="board" id="board">
+      <h3>This week's board</h3>
+      <div class="r"><span>Bowling, per game (shoes included)</span><span>₪40 peak · ₪35 off-peak</span></div>
+      <div class="r"><span>3-Hour Power Play! (Sun–Thu 1–4 PM)</span><span>₪80</span></div>
+      <div class="r"><span>VR Arena, one 15-minute game</span><span>₪45</span></div>
+      <div class="r"><span>VR Arena, 3 games</span><span>₪110</span></div>
+      <div class="r"><span>Laser Tag, one 30-minute game</span><span>₪45</span></div>
+      <div class="r"><span>Laser Tag, 3 games</span><span>₪110</span></div>
+      <div class="r"><span>Sun–Wed</span><span>1:00 PM – 11:00 PM</span></div>
+      <div class="r"><span>Thursday</span><span>1:00 PM – 1:00 AM</span></div>
+      <div class="r"><span>Friday (summer)</span><span>10:00 AM – 2:00 PM</span></div>
+      <div class="r"><span>Saturday (winter)</span><span>2 hours after sunset – 1:00 AM</span></div>
+      <p class="foot">Peak: Sun–Thu from 4:00 PM, summer Friday mornings, winter Saturday nights. Closed on Shabbat and the chagim.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOIN ===== -->
+<section class="join" id="join">
+  <div class="wrap">
+    <p class="script rv" style="color:#F5D88A">Opening news and offers first.</p>
+    <h2 class="rv">Join the launch list</h2>
+    <div class="joinbox rv">
+      <form id="f" action="https://formspree.io/f/[FORM_ID]" method="POST">
+        <input type="hidden" name="_subject" value="GO.Land launch list">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label class="ck"><input type="checkbox" name="birthday_club"><span>Join the Birthday Club</span></label>
+        <label>Child's birthday month (optional)<select name="birthday_month"><option value="">Choose a month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></label>
+        <button class="go" type="submit">Join</button>
+        <div id="ok" role="status">Thank you! We'll be in touch.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>See you in Katzrin.</h2>
+  <p>GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small">Facebook, Instagram, TikTok: GO.Land</p>
+  <p class="small">About Us · Soldiers &amp; IDF · Camps · Accessibility: [ACCESSIBILITY COORDINATOR CONTACT]</p>
+</footer>
+
+<nav class="bottombar" aria-label="Quick actions">
+  <a class="bb" href="#join">Book a Party</a>
+  <a href="#prices">Prices</a>
+  <a class="wa" href="https://wa.me/972584976543">WhatsApp</a>
+</nav>
+
+<script>
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var $=function(i){return document.getElementById(i)};
+
+  /* ---------- Pins and scoreboard ---------- */
+  var labels=[
+    ['Bowling','bowling.html'],['VR Arena','vr.html'],['Laser Tag','laser.html'],['Food & Bar','food.html'],['Parties','parties.html'],
+    ['Groups & Events','groups.html'],['Prices & Hours','prices.html'],['Soldiers & IDF','soldiers.html'],['Camps','camps.html'],['About Us','about.html']
+  ];
+  var pinzone=$('pinzone'),score=$('score'),lane=$('lane');
+  var pins=[],boxes=[];
+  // triangle layout: 1,2,3,4 rows
+  var rows=[1,2,3,4],idx=0;
+  rows.forEach(function(n,r){
+    for(var c=0;c<n;c++){
+      var x=50+(c-(n-1)/2)*(r===0?0:14)*1.0; // percent
+      var y=(r*15);
+      var p=document.createElement('div');p.className='pin';
+      p.innerHTML='<span class="body"></span>';
+      p.style.left=x+'%';p.style.top=y+'%';
+      pinzone.appendChild(p);
+      pins.push({el:p,down:false});
+      idx++;
+    }
+  });
+  labels.forEach(function(l,i){
+    var a=document.createElement('a');a.href=l[1];a.textContent=l[0];a.dataset.i=i;
+    score.appendChild(a);boxes.push(a);
+  });
+
+  var standing=pins.length,rolling=false;
+  var ball=$('ball'),strike=$('strike'),flick=$('flickhint');
+
+  function laneH(){return lane.getBoundingClientRect().height}
+
+  function knockPins(){
+    var pool=pins.map(function(p,i){return i}).filter(function(i){return !pins[i].down});
+    if(!pool.length) return 0;
+    // random count: 3 to all standing
+    var n=Math.min(pool.length,Math.max(2,Math.floor(Math.random()*pool.length)+1));
+    for(var k=0;k<n;k++){
+      var j=Math.floor(Math.random()*pool.length),i=pool.splice(j,1)[0];
+      var p=pins[i];p.down=true;
+      var dx=(Math.random()-.5)*160, dy=-(30+Math.random()*60), rot=(Math.random()<.5?-1:1)*(70+Math.random()*60);
+      (function(el,dx,dy,rot,delay){
+        setTimeout(function(){
+          el.style.transform='translate(-50%,0) translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)';
+          el.style.opacity='.85';
+        },delay);
+      })(p.el,dx,dy,rot,k*70);
+      // light the matching scoreboard box
+      boxes[i].classList.add('lit');
+    }
+    standing=pins.filter(function(p){return !p.down}).length;
+    return n;
+  }
+
+  function resetPins(){
+    pins.forEach(function(p){
+      p.down=false;p.el.style.transform='translate(-50%,0)';p.el.style.opacity='1';
+    });
+    boxes.forEach(function(b){b.classList.remove('lit')});
+    standing=pins.length;
+    strike.classList.remove('show');
+  }
+
+  function roll(){
+    if(rolling) return;
+    rolling=true;
+    flick.style.opacity='0';
+    var dist=laneH()*0.82;
+    ball.style.transition='transform .85s cubic-bezier(.2,.7,.2,1), opacity .5s';
+    ball.style.transform='translate(0,'+(-dist)+'px) scale(.55)';
+    ball.classList.remove('hint');
+    setTimeout(function(){
+      if(standing===0) resetPins();
+      var knocked=knockPins();
+      if(pins.every(function(p){return p.down})){strike.classList.add('show')}
+    },820);
+    setTimeout(function(){
+      ball.style.transition='transform 1s cubic-bezier(.3,.7,.3,1), opacity .4s';
+      ball.style.transform='none';
+      setTimeout(function(){rolling=false;flick.style.opacity='1'},1000);
+    },2200);
+  }
+
+  $('rollBtn').addEventListener('click',function(){
+    if(standing===0){resetPins();return}
+    roll();
+  });
+  ball.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('rollBtn').click()}});
+
+  /* ---------- Drag / flick the ball ---------- */
+  var dragging=false,sx=0,sy=0,lastY=0,lastT=0,vy=0,dx=0,dy=0;
+  ball.addEventListener('pointerdown',function(e){
+    if(rolling) return;
+    dragging=true;sx=e.clientX;sy=e.clientY;lastY=e.clientY;lastT=performance.now();vy=0;
+    ball.setPointerCapture(e.pointerId);
+    ball.style.transition='none';ball.classList.remove('hint');
+  });
+  ball.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    dx=e.clientX-sx;dy=e.clientY-sy;
+    var now=performance.now();vy=(e.clientY-lastY)/Math.max(1,now-lastT);
+    lastY=e.clientY;lastT=now;
+    ball.style.transform='translate('+dx+'px,'+dy+'px)';
+  });
+  function endDrag(){
+    if(!dragging) return;
+    dragging=false;
+    var flicked=(dy<-80)||(vy<-0.6&&dy<-30);
+    if(flicked){
+      roll();
+    }else{
+      ball.style.transition='transform .5s cubic-bezier(.3,1.4,.5,1)';
+      ball.style.transform='none';
+      ball.classList.add('hint');
+    }
+    dx=0;dy=0;
+  }
+  ball.addEventListener('pointerup',endDrag);
+  ball.addEventListener('pointercancel',endDrag);
+
+  /* ---------- Word-by-word scroll reveal ---------- */
+  var wt=$('wordtext'),raw=wt.textContent,words=raw.split(' '),hlWords=['Ten','VR','laser','Glatt','kosher','Katzrin.'];
+  wt.textContent='';
+  words.forEach(function(w,i){
+    var s=document.createElement('span');s.textContent=w+(i<words.length-1?' ':'');
+    if(hlWords.indexOf(w)>-1)s.className='hl';
+    wt.appendChild(s);
+  });
+  var wspans=[].slice.call(wt.querySelectorAll('span'));
+  var wordsec=document.querySelector('.wordsec');
+  function paintWords(){
+    var r=wordsec.getBoundingClientRect();
+    var p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+    var n=Math.round(p*wspans.length*1.2);
+    wspans.forEach(function(s,i){s.classList.toggle('on',i<n)});
+  }
+  if(!RM){
+    var tick=false;
+    window.addEventListener('scroll',function(){
+      if(!tick){tick=true;requestAnimationFrame(function(){paintWords();tick=false})}
+    },{passive:true});
+    paintWords();
+  }else{wspans.forEach(function(s){s.classList.add('on')})}
+
+  /* ---------- Reveal + chalkboard rows ---------- */
+  var io=('IntersectionObserver' in window)&&!RM?new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.15}):null;
+  document.querySelectorAll('.rv,.board .r').forEach(function(el){
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+
+  /* ---------- Tap-to-lift for package cards on touch ---------- */
+  document.querySelectorAll('.pcard').forEach(function(c){
+    c.addEventListener('click',function(){c.classList.toggle('tap')});
+  });
+
+  /* ---------- Form: uses the form service once set up; until then opens an email draft ---------- */
+  $('f').addEventListener('submit',function(ev){
+    if(/\[FORM_ID\]/.test(this.action)){
+      ev.preventDefault();
+      var f=this,b='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value;
+      $('ok').style.display='block';
+      location.href='mailto:alan@go-land.co.il?subject='+encodeURIComponent('GO.Land launch list')+'&body='+encodeURIComponent(b);
+    }
+  });
+
+  /* ---------- Reduced motion: show the strike state without animation ---------- */
+  if(RM){ /* pins stay standing; scoreboard links still work */ }
+})();
+// mobile menu toggle
+(function(){
+  var btn=document.getElementById('menuBtn'), drawer=document.getElementById('drawer');
+  if(!btn||!drawer) return;
+  btn.addEventListener('click',function(){
+    var open=drawer.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'Close':'Menu';
+  });
+})();
+</script>
+</body>
+</html>

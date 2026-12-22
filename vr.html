@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VR Arena in Katzrin | GO.Land</title>
+<meta name="description" content="VR Arena in Katzrin, Golan Heights. A 6-player virtual-reality arena for cooperative missions, head-to-head battles and team adventures. Ages 8 to 99.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.scene{height:340vh;position:relative;background:var(--vr);color:#fff}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage .gridbg{position:absolute;inset:-60%;background-image:linear-gradient(rgba(255,255,255,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.16) 2px,transparent 2px);background-size:60px 60px;transform:perspective(420px) rotateX(62deg);animation:grid 4s linear infinite;opacity:.7}
+@keyframes grid{to{background-position:0 60px}}
+.mode{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 7vw;opacity:0;transform:translateY(30px) scale(.98);transition:none;will-change:transform,opacity}
+.mode h2{font-size:clamp(2.8rem,11vw,7rem);text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.mode p{max-width:36ch;margin-top:1rem;font-size:1.1rem;opacity:.95}
+.mode .num{font-family:var(--s);font-size:clamp(1.6rem,5vw,2.4rem);color:#F5D88A}
+.dots{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s,transform .3s}
+.dots i.on{background:#F5D88A;transform:scale(1.3)}
+.sceneintro{position:absolute;top:14vh;inset-inline:6vw;text-align:center;z-index:3}
+.sceneintro p{font-family:var(--s);font-size:clamp(1.4rem,4vw,2rem);color:#CFE0FF}
+@media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative;height:auto;padding:4rem 6vw}.mode{position:relative;inset:auto;opacity:1!important;transform:none!important;margin-bottom:3rem}.dots,.gridbg{display:none}.sceneintro{position:relative;inset:auto;margin-bottom:2rem}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html">Bowling</a><a href="vr.html" aria-current="page">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="prices.html">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="parties.html">Book a Party</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main>
+<section class="scene" id="scene" aria-label="VR Arena">
+  <div class="stage">
+    <div class="gridbg" aria-hidden="true"></div>
+    <div class="sceneintro" id="intro"><p>Step inside the game, together.</p></div>
+
+    <div class="mode" data-mode="0">
+      <span class="num">01</span>
+      <h2>Cooperative missions</h2>
+      <p>Your team against the game. Work together to finish the mission before the clock runs out.</p>
+    </div>
+    <div class="mode" data-mode="1">
+      <span class="num">02</span>
+      <h2>Head-to-head battles</h2>
+      <p>Every player for themselves. Who comes out on top?</p>
+    </div>
+    <div class="mode" data-mode="2">
+      <span class="num">03</span>
+      <h2>Team adventures</h2>
+      <p>Explore shared virtual worlds, side by side with your friends in the game.</p>
+    </div>
+
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="four">
+      <div class="card rv"><h3>Game length</h3><p class="price" style="color:var(--vr)">15 minutes</p></div>
+      <div class="card rv"><h3>Players</h3><p class="price" style="color:var(--vr)">Up to 6</p><p>Up to six players at a time.</p></div>
+      <div class="card rv"><h3>Ages</h3><p class="price" style="color:var(--vr)">8 to 99</p><p>Minimum age 8, maximum age 99.</p></div>
+      <div class="card rv"><h3>Prices</h3><p class="price" style="color:var(--vr)">₪45 per person</p><p>Three games ₪110 per person.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:1rem">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="script">Add VR to a party.</p>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:.3rem">Every child gets their own game.</h2>
+      <p class="lead">Birthday and bar/bat mitzvah packages include one VR game per child. Add more VR for the group at any time.</p>
+    </div>
+    <div class="card rv d1">
+      <h3>Book a session</h3>
+      <p class="note" style="margin-top:.3rem">Online booking opens here. [WIX BOOKINGS LINK]</p>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-o" href="contact.html">Ask us to book</a><a class="btn btn-g" href="prices.html">See prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html" style="color:#fff;justify-content:center"><img src="images/logo.jpg" alt="" style="border-color:#fff">GO.Land</a>
+  <p style="font-weight:800">Where Golanis Get Together</p>
+  <p class="small">GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small"><a href="about.html">About Us</a> · <a href="soldiers.html">Soldiers &amp; IDF</a> · <a href="camps.html">Camps</a> · <a href="accessibility.html">Accessibility</a></p>
+</footer>
+<nav class="bottombar" aria-label="Quick actions"><a class="bb" href="parties.html">Book a Party</a><a href="prices.html">Prices</a><a class="wa" href="https://wa.me/972584976543">WhatsApp</a></nav>
+<script src="main.js"></script>
+<script>
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(RM) return;
+  var scene=document.getElementById('scene'),modes=[].slice.call(document.querySelectorAll('.mode')),
+      dots=[].slice.call(document.querySelectorAll('#dots i')),intro=document.getElementById('intro');
+  function prog(){var r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+  function frame(){
+    var p=prog(), n=modes.length;
+    intro.style.opacity=String(Math.max(0,1-p*4));
+    // each mode slides up, holds, then slides away
+    var seg=1/n, active=Math.min(n-1,Math.floor(p/seg));
+    modes.forEach(function(m,i){
+      var local=(p-i*seg)/seg;               // 0..1 across this mode's segment
+      var inT=Math.min(1,Math.max(0,local*3)), outT=Math.min(1,Math.max(0,(local-.7)/.3));
+      var o=Math.min(inT,1-outT);
+      m.style.opacity=String(o);
+      m.style.transform='translateY('+((1-inT)*40+outT*-40)+'px) scale('+(.98+.02*inT)+')';
+    });
+    dots.forEach(function(d,i){d.classList.toggle('on',i===active)});
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

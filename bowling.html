@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bowling in Katzrin | GO.Land</title>
+<meta name="description" content="Bowling in Katzrin, Golan Heights. Ten modern lanes with electronic scoring, shoes included. Power Play, league and family deals.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.scene{height:300vh;position:relative;background:var(--basalt);color:var(--cream)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage .lanebg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(70vw,420px);height:78vh;background:linear-gradient(#E8D2A4,#C49A62);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}
+.stage .lanebg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(107,68,40,.12) 0 2px,transparent 2px 46px)}
+.spin{position:absolute;left:50%;top:14%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0}
+.sprow{display:flex;gap:12px;justify-content:center}
+.sp{display:block;width:18px;height:36px;border-radius:50% 50% 45% 45%;background:#fff;border-bottom:6px solid #C8302C;transition:transform .8s cubic-bezier(.3,.6,.2,1),opacity .8s;transform-origin:50% 90%}
+.sball{position:absolute;left:50%;bottom:6vh;width:70px;height:70px;margin-left:-35px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#5277B6 0,#1F3A6B 44%,#14244A 100%);box-shadow:inset -7px -9px 14px rgba(0,0,0,.35);will-change:transform;z-index:3}
+.sball::before,.sball::after{content:"";position:absolute;width:9px;height:13px;border-radius:50%;background:#0A1430}
+.sball::before{top:16px;left:25px}.sball::after{top:16px;left:38px}
+.sintro{position:absolute;top:12vh;inset-inline:6vw;text-align:center;z-index:4}
+.sintro h2{font-size:clamp(2.6rem,10vw,6rem);color:#fff}
+.sintro p{color:#E9DFC9;margin-top:.4rem;font-weight:700}
+.sstrike{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(3rem,13vw,8rem);color:var(--gold);text-shadow:0 5px 0 #A9541A;opacity:0;z-index:5;white-space:nowrap}
+.sprice{position:absolute;bottom:4vh;inset-inline:6vw;text-align:center;z-index:4;color:#fff;font-weight:800}
+.sprice span{display:inline-block;margin:.2rem .5rem;background:rgba(243,233,210,.14);border:1px solid rgba(243,233,210,.5);border-radius:999px;padding:.35rem .9rem}
+@media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative;height:auto;padding:4rem 6vw}.sball{display:none}.sp{transform:none!important}.sintro,.sprice{position:relative;inset:auto}.lanebg,.spin{position:relative;transform:none;left:0;width:100%;height:auto;clip-path:none}.spin{margin:2rem 0}.sstrike{opacity:1!important;position:relative;transform:none;left:0;top:0}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html" aria-current="page">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="prices.html">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="parties.html">Book a Party</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main>
+<section class="scene" id="scene" aria-label="Bowling">
+  <div class="stage">
+    <div class="lanebg"></div>
+    <div class="sintro" id="sintro">
+      <p class="script" style="color:#F5D88A">Ten lanes. Every age. Shoes included.</p>
+      <h2>Bowling</h2>
+      <p>Electronic scoring on every lane, and balls for every age and skill level.</p>
+    </div>
+    <div class="spin" id="spin"></div>
+    <div class="sball" id="sball" aria-hidden="true"></div>
+    <div class="sstrike" id="sstrike">Strike!</div>
+    <div class="sprice">
+      <span>₪40 peak</span><span>₪35 off-peak</span><span>Shoes included</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="script rv">Pick your game.</p>
+    <div class="three" style="margin-top:1.6rem">
+      <div class="card rv"><span class="tag" style="background:var(--green)">Sun–Thu</span><h3>3-Hour Power Play!</h3><p>Unlimited bowling Sunday to Thursday, 1:00 to 4:00 PM. Perfect for retirees, parents with little ones, students and anyone who works from home.</p><p class="note">Not available during summer or school holidays.</p><p class="price">₪80 per person</p></div>
+      <div class="card rv"><span class="tag" style="background:var(--green)">Mon &amp; Wed</span><h3>Bowling League</h3><p>Mondays and Wednesdays, 7:00 to 10:00 PM. Unlimited league bowling.</p><p class="price">₪500 a month</p></div>
+      <div class="card rv"><span class="tag" style="background:var(--green)">Summer Fridays</span><h3>Erev Shabbat Bowling!</h3><p>A family of four gets one game of bowling, two hamburgers and two hot dogs.</p><p class="price">₪250</p></div>
+    </div>
+    <div class="card rv" style="margin-top:1.4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <div><h3>Punch card</h3><p>Bowl 10 games, the 11th is free.</p></div>
+      <p class="price" style="margin:0">₪40 peak · ₪35 off-peak, per game</p>
+    </div>
+    <p class="note rv" style="margin-top:1rem;color:var(--muted)">Peak and off-peak times are on the <a href="prices.html">Prices &amp; Hours</a> page.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="script">Lanes for everyone.</p>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:.3rem">From first strike to league night.</h2>
+      <p class="lead">Come for the afternoon or the Saturday night.</p>
+    </div>
+    <div class="card rv d1" style="text-align:center">
+      <p class="script">Ready to roll?</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem"><a class="btn btn-o" href="parties.html">Book a Party</a><a class="btn btn-g" href="contact.html">Contact us</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html" style="color:#fff;justify-content:center"><img src="images/logo.jpg" alt="" style="border-color:#fff">GO.Land</a>
+  <p style="font-weight:800">Where Golanis Get Together</p>
+  <p class="small">GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small"><a href="about.html">About Us</a> · <a href="soldiers.html">Soldiers &amp; IDF</a> · <a href="camps.html">Camps</a> · <a href="accessibility.html">Accessibility</a></p>
+</footer>
+<nav class="bottombar" aria-label="Quick actions"><a class="bb" href="parties.html">Book a Party</a><a href="prices.html">Prices</a><a class="wa" href="https://wa.me/972584976543">WhatsApp</a></nav>
+<script src="main.js"></script>
+<script>
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(RM) return;
+  var scene=document.getElementById('scene'),spin=document.getElementById('spin'),ball=document.getElementById('sball'),
+      strike=document.getElementById('sstrike'),intro=document.getElementById('sintro');
+  // ten pins in a triangle
+  var pins=[];
+  [1,2,3,4].forEach(function(n){
+    var row=document.createElement('div');row.className='sprow';
+    for(var c=0;c<n;c++){var p=document.createElement('i');p.className='sp';
+      p.dx=(Math.random()-.5)*160;p.dy=-(40+Math.random()*80);p.rot=(Math.random()<.5?-1:1)*(80+Math.random()*60);
+      row.appendChild(p);pins.push(p)}
+    spin.appendChild(row);
+  });
+  function prog(){var r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+  function frame(){
+    var p=prog(), vh=innerHeight;
+    // ball rolls up the lane over the first 60% of the scroll
+    var by=Math.min(1,p/.6);
+    ball.style.transform='translate(0,'+(-by*vh*.72)+'px) scale('+(1-by*.6)+')';
+    // pins fall after the ball arrives
+    var q=Math.min(1,Math.max(0,(p-.6)/.22));
+    pins.forEach(function(s){s.style.transform='translate('+(s.dx*q)+'px,'+(s.dy*q)+'px) rotate('+(s.rot*q)+'deg)';s.style.opacity=String(1-q*.6)});
+    strike.style.opacity=String(q);
+    strike.style.transform='translate(-50%,-50%) scale('+(.5+q*.5)+') rotate(-6deg)';
+    intro.style.opacity=String(Math.max(0,1-p*2.2));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

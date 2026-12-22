@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laser Tag in the Golan Heights | GO.Land</title>
+<meta name="description" content="Laser tag in Katzrin, Golan Heights. Two levels, real cover and over 17 game modes. Birthdays, teams, offices and IDF units.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.scene{height:300vh;position:relative;background:var(--laser);color:#fff}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.beams i{position:absolute;top:-10%;left:50%;width:6px;height:130%;margin-left:-3px;background:linear-gradient(#F4D6FF,rgba(244,214,255,0));transform-origin:50% 0;box-shadow:0 0 18px #E6B8FF;will-change:transform}
+.beams i:nth-child(1){left:18%}.beams i:nth-child(2){left:82%}.beams i:nth-child(3){left:40%;opacity:.6}.beams i:nth-child(4){left:62%;opacity:.6}
+.targets{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,clamp(56px,16vw,96px));gap:14px;z-index:2}
+.targets i{aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.45);transition:background .2s,box-shadow .2s}
+.targets i.hit{background:#F5D88A;border-color:#F5D88A;box-shadow:0 0 24px #F5D88A}
+.lintro{position:absolute;top:14vh;inset-inline:6vw;text-align:center;z-index:3}
+.lintro h1{font-size:clamp(3rem,12vw,8rem);text-shadow:0 6px 0 rgba(0,0,0,.2)}
+.lintro p.lead{margin:1rem auto 0;max-width:34ch}
+.lfinal{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%;opacity:0;z-index:4}
+.lfinal h2{font-size:clamp(2.4rem,9vw,5.5rem);color:#F5D88A;text-shadow:0 5px 0 rgba(0,0,0,.2)}
+.lfinal p{font-weight:700;font-size:1.1rem;margin-top:.5rem}
+@media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative;height:auto;padding:4rem 6vw}.beams,.targets{display:none}.lintro,.lfinal{position:relative;inset:auto;transform:none;opacity:1!important;margin-bottom:2rem}.lfinal h2{color:#F5D88A}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html" aria-current="page">Laser Tag</a><a href="parties.html">Parties</a><a href="prices.html">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="parties.html">Book a Party</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main>
+<section class="scene" id="scene" aria-label="Laser Tag">
+  <div class="stage">
+    <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="lintro" id="lintro">
+      <p class="script">Suit up. Team up. Light it up.</p>
+      <h1>Laser Tag</h1>
+      <p class="lead">Professional vests, phasers and electronic scoring.</p>
+    </div>
+    <div class="targets" id="targets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="lfinal" id="lfinal">
+      <h2>Over 17 game modes</h2>
+      <p>Two levels, real cover, and teams that play to win.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hero purple" style="padding-top:3rem">
+  <div class="wrap">
+    <p class="lead">Our themed laser tag arena has professional vests, phasers and electronic scoring. It's the best birthday activity there is for ages 8 to 14, a favorite with teens and young adults, and a team-builder for offices and IDF units. No more driving an hour to play.</p>
+    <div class="ctas"><a class="btn btn-o" href="#book">Book a game</a><a class="btn btn-g" href="contact.html">Ask about tournaments and leagues</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="rv">
+      <p class="script">Two levels, real cover, many ways to play.</p>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:.3rem">Over 17 game modes</h2>
+      <p class="lead">Solo elimination, teams, capture the flag, zombies, vampires, commanders, and many more!</p>
+    </div>
+    <div class="four rv d1" style="grid-template-columns:1fr 1fr">
+      <div class="card"><h3>Games</h3><p class="price" style="color:var(--laser)">30 minutes</p></div>
+      <div class="card"><h3>Players</h3><p class="price" style="color:var(--laser)">Up to 24</p></div>
+      <div class="card"><h3>Ages</h3><p class="price" style="color:var(--laser)">6 to 99</p><p class="note">Minimum age 6, maximum age 99.</p></div>
+      <div class="card"><h3>Height</h3><p class="price" style="color:var(--laser)">120 cm</p><p class="note">Minimum height 120 cm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:1rem">
+  <div class="wrap two">
+    <div class="card rv">
+      <span class="tag" style="background:var(--laser)">Price</span>
+      <h3>₪45 per person</h3>
+      <p>One 30-minute game.</p>
+      <p class="price" style="margin-top:1rem">Three games: ₪110 per person</p>
+      <p class="note" style="margin-top:1rem">Online booking opens here. [WIX BOOKINGS LINK]</p>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-o" href="contact.html">Ask us to book</a><a class="btn btn-g" href="parties.html">Add laser tag to a party</a></div>
+    </div>
+    <div class="rv d1">
+      <p class="script">A team-builder for offices and IDF units.</p>
+      <p class="lead" style="margin-top:.6rem">Everyone can play, and everyone ends up laughing. For unit outings, bring 20 to 50 soldiers for laser tag, bowling, VR and food.</p>
+      <p style="margin-top:1rem"><a href="soldiers.html" style="font-weight:800;color:var(--laser)">See Soldiers &amp; IDF</a> · <a href="groups.html" style="font-weight:800;color:var(--laser)">See Groups &amp; Events</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html" style="color:#fff;justify-content:center"><img src="images/logo.jpg" alt="" style="border-color:#fff">GO.Land</a>
+  <p style="font-weight:800">Where Golanis Get Together</p>
+  <p class="small">GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small"><a href="about.html">About Us</a> · <a href="soldiers.html">Soldiers &amp; IDF</a> · <a href="camps.html">Camps</a> · <a href="accessibility.html">Accessibility</a></p>
+</footer>
+<nav class="bottombar" aria-label="Quick actions"><a class="bb" href="parties.html">Book a Party</a><a href="prices.html">Prices</a><a class="wa" href="https://wa.me/972584976543">WhatsApp</a></nav>
+<script src="main.js"></script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var scene=document.getElementById('scene'),beams=[].slice.call(document.querySelectorAll('.beams i')),
+      cells=[].slice.call(document.querySelectorAll('#targets i')),
+      intro=document.getElementById('lintro'),fin=document.getElementById('lfinal');
+  function prog(){var r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+  function frame(){
+    var p=prog();
+    beams.forEach(function(b,i){b.style.transform='rotate('+(Math.sin(p*Math.PI*3+i*1.4)*38)+'deg)'});
+    var lit=Math.min(cells.length,Math.max(0,Math.floor((p-.1)/.06)));
+    cells.forEach(function(c,i){c.classList.toggle('hit',i<lit)});
+    intro.style.opacity=String(Math.max(0,1-p*3.5));
+    fin.style.opacity=String(Math.min(1,Math.max(0,(p-.75)/.12)));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

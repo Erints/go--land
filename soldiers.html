@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soldiers and IDF Units in the Golan | GO.Land</title>
+<meta name="description" content="Soldiers' evenings and IDF unit outings in Katzrin, Golan Heights. Laser tag, bowling, VR and food. Soldiers get 30% off with valid IDF ID.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="scenes.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="prices.html">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="contact.html">Contact us</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main>
+<section class="scene bg-basalt" aria-label="Soldiers and IDF">
+  <div class="stage">
+    <div class="fx" id="fx" aria-hidden="true"><i class="flame"></i></div>
+    <div class="sl"><p class="script">Your evening off, sorted.</p><h1>Soldiers &amp; IDF</h1></div>
+    <div class="sl"><p class="big">Come bowl, play laser tag or VR, and grab a burger with your friends.</p></div>
+    <div class="sl"><p class="big">Soldiers get 30% off with valid IDF ID.</p></div>
+  </div>
+</section>
+
+<section class="hero basalt" style="padding-top:3rem">
+  <div class="wrap">
+    <p class="lead">Serving in the Golan? Come bowl, play laser tag or VR, and grab a burger with your friends.</p>
+    <div class="ctas"><a class="btn btn-o" href="#unit">Plan a unit outing</a><a class="btn btn-g" href="food.html">See the menu</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap three">
+    <div class="card rv"><h3>Come as you are</h3><p>Bowl, play laser tag or VR, and grab a burger with your friends.</p></div>
+    <div class="card rv d1"><h3>30% off</h3><p>Soldiers get 30% off with valid IDF ID.</p></div>
+    <div class="card rv d2"><h3>Unit outings and gibushim</h3><p>Bring 20 to 50 soldiers for laser tag, bowling, VR and food.</p></div>
+  </div>
+</section>
+
+<section id="unit" style="padding-top:0">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="script">Unit outings and gibushim</p>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:.3rem">Bring the whole unit.</h2>
+      <p class="lead">Bring 20 to 50 soldiers for laser tag, bowling, VR and food.</p>
+    </div>
+    <div class="card rv d1">
+      <h3>Ask about a unit day</h3>
+      <p style="margin-top:.4rem">Tell us your unit and the date, and we'll get back to you.</p>
+      <div style="margin-top:1rem"><a class="btn btn-o" href="contact.html">Contact us</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html" style="color:#fff;justify-content:center"><img src="images/logo.jpg" alt="" style="border-color:#fff">GO.Land</a>
+  <p style="font-weight:800">Where Golanis Get Together</p>
+  <p class="small">GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small"><a href="about.html">About Us</a> · <a href="soldiers.html">Soldiers &amp; IDF</a> · <a href="camps.html">Camps</a> · <a href="accessibility.html">Accessibility</a></p>
+</footer>
+<nav class="bottombar" aria-label="Quick actions"><a class="bb" href="contact.html">Contact us</a><a href="prices.html">Prices</a><a class="wa" href="https://wa.me/972584976543">WhatsApp</a></nav>
+<script src="main.js"></script>
+<script src="scenes.js"></script>
+<script>
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){ GOscene.stars(document.getElementById('fx'), 26); }
+</script>
+</body>
+</html>

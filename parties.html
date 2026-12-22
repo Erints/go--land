@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday Parties and Bar Mitzvahs in Katzrin | GO.Land</title>
+<meta name="description" content="Birthday parties and bar mitzvah venue in Katzrin, Golan Heights. Bowling, VR, laser tag, food and decorations in your own reserved party area.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.scene{height:320vh;position:relative;background:var(--timber);color:var(--cream)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pc{position:absolute;width:12px;height:12px;border-radius:50%;will-change:transform}
+.pl{position:absolute;inset-inline:6vw;top:50%;transform:translateY(-50%);text-align:center;opacity:0;z-index:3;will-change:opacity}
+.pl h1{font-size:clamp(3rem,12vw,8rem);text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.pl .script{font-size:clamp(1.4rem,4vw,2.1rem);color:#F5D88A}
+.pl p.big{font-size:clamp(1.6rem,5.5vw,3.2rem);font-weight:900;line-height:1.2;max-width:22ch;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.scene{height:auto}.stage{position:relative;height:auto;padding:4rem 6vw}.pc{display:none}.pl{position:relative;inset:auto;transform:none;opacity:1!important;margin-bottom:2rem}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html" aria-current="page">Parties</a><a href="prices.html">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="#check">Check a Date</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main>
+<section class="scene" id="scene" aria-label="Parties">
+  <div class="stage" id="pstage">
+    <div class="pl" id="l0"><p class="script">The party they'll talk about all year.</p><h1>Parties</h1></div>
+    <div class="pl" id="l1"><p class="big">Your own reserved party area.</p></div>
+    <div class="pl" id="l2"><p class="big">We handle the bowling, the games, the food, the drinks and the decorations.</p></div>
+    <div class="pl" id="l3"><p class="big">You bring the birthday cake, show up, and celebrate.</p></div>
+  </div>
+</section>
+
+<section class="hero timber" style="padding-top:3rem">
+  <div class="wrap">
+    <p class="lead">Birthdays and bar/bat mitzvahs. We handle the bowling, the games, the food, the drinks and the decorations, in your own reserved party area. You bring the birthday cake, show up, and celebrate.</p>
+    <div class="ctas"><a class="btn btn-o" href="#check">Check a Date</a><a class="btn btn-g" href="#packages">See packages</a></div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap two">
+    <div class="card rv">
+      <span class="tag" style="background:var(--timber)">Birthday</span>
+      <h3>Birthday Party</h3>
+      <p class="note">2 hours, up to 20 children</p>
+      <ul><li>1 hour of bowling</li><li>One VR game per child</li><li>A hot dog and fries for each child</li><li>Drinks and decorations</li></ul>
+      <p class="price">₪2,000 opening price</p>
+      <p class="note">Add a laser tag game for the group: +₪700</p>
+    </div>
+    <div class="card rv d1">
+      <span class="tag" style="background:var(--timber)">Bar / Bat Mitzvah</span>
+      <h3>Bar/Bat Mitzvah Party</h3>
+      <p class="note">5 hours, up to 50 children</p>
+      <ul><li>2 hours of bowling</li><li>One VR game per child</li><li>A hamburger and fries for each child</li><li>Drinks and decorations</li></ul>
+      <p class="price">₪6,000 opening price</p>
+      <p class="note">Add a laser tag game for the group: +₪1,750</p>
+    </div>
+  </div>
+  <div class="wrap rv" style="margin-top:2rem">
+    <p class="lead" style="margin-top:0"><b>Extras:</b> extra children, more food, extra time and more VR or laser tag can all be added.</p>
+    <div class="card" style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <div><h3>Join the Birthday Club</h3><p>A birthday-month greeting, an offer, and early access to the busiest party dates.</p></div>
+      <a class="btn btn-o" href="contact.html#club">Join the Birthday Club</a>
+    </div>
+  </div>
+</section>
+
+<section id="check" style="padding-top:2rem">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="script">Let's find your date.</p>
+      <h2 style="font-size:clamp(2rem,5vw,3rem);margin-top:.3rem">Check a Date</h2>
+      <p class="lead">Tell us the type of party, the date and how many children are coming, and we'll get back to you.</p>
+    </div>
+    <div class="card rv d1">
+      <form class="f" action="https://formspree.io/f/[FORM_ID]" method="POST" data-subject="GO.Land party inquiry">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Type of party<select name="party_type" required><option value="">Choose</option><option>Birthday Party</option><option>Bar / Bat Mitzvah Party</option><option>Other</option></select></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Number of children<input name="children" type="number" min="1" max="50" required></label>
+        <label class="ck"><input type="checkbox" name="birthday_club"><span>Join the Birthday Club</span></label>
+        <button class="go" type="submit">Send</button>
+        <div class="ok" role="status">Thank you! We'll be in touch.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html" style="color:#fff;justify-content:center"><img src="images/logo.jpg" alt="" style="border-color:#fff">GO.Land</a>
+  <p style="font-weight:800">Where Golanis Get Together</p>
+  <p class="small">GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small"><a href="about.html">About Us</a> · <a href="soldiers.html">Soldiers &amp; IDF</a> · <a href="camps.html">Camps</a> · <a href="accessibility.html">Accessibility</a></p>
+</footer>
+<nav class="bottombar" aria-label="Quick actions"><a class="bb" href="#check">Check a Date</a><a href="prices.html">Prices</a><a class="wa" href="https://wa.me/972584976543">WhatsApp</a></nav>
+<script src="main.js"></script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var scene=document.getElementById('scene'),stage=document.getElementById('pstage'),
+      lines=[0,1,2,3].map(function(i){return document.getElementById('l'+i)}),
+      colors=['#E0A030','#F3E9D2','#E07B24','#2F5D3A','#2B5BA8','#6A3FA0'],pieces=[];
+  for(var i=0;i<46;i++){
+    var c=document.createElement('i');c.className='pc';
+    c.style.left=(Math.random()*100)+'%';c.style.background=colors[i%colors.length];
+    c.style.width=c.style.height=(8+Math.random()*10)+'px';
+    c.y=Math.random();c.s=.4+Math.random()*.8;c.sw=Math.random()*6.28;
+    stage.appendChild(c);pieces.push(c);
+  }
+  function prog(){var r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+  function frame(){
+    var p=prog(), t=performance.now()/1000;
+    pieces.forEach(function(c){
+      var y=((c.y+p*c.s)%1);
+      c.style.top=(y*100)+'%';
+      c.style.transform='translateX('+(Math.sin(t+c.sw)*18)+'px)';
+    });
+    // each line holds in its own quarter of the scroll
+    lines.forEach(function(el,i){
+      var start=i*.25, local=(p-start)/.25;
+      var inT=Math.min(1,Math.max(0,local*4)), outT=Math.min(1,Math.max(0,(local-.8)*5));
+      var o=i===3?inT:Math.min(inT,1-outT);
+      el.style.opacity=String(o);
+      el.style.transform='translateY(calc(-50% + '+((1-inT)*30)+'px))';
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prices and Opening Hours | GO.Land Katzrin</title>
+<meta name="description" content="Prices and opening hours at GO.Land in Katzrin, Golan Heights. Bowling, VR arena and laser tag prices, summer and winter hours, closed on Shabbat and the chagim.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="images/logo.jpg" alt="">GO.Land</a>
+  <nav class="navlinks" aria-label="Main">
+    <a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="prices.html" aria-current="page">Prices &amp; Hours</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="right"><a class="btn btn-o" href="parties.html">Book a Party</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="index.html">Home</a><a href="bowling.html">Bowling</a><a href="vr.html">VR Arena</a><a href="laser.html">Laser Tag</a><a href="parties.html">Parties</a><a href="groups.html">Groups &amp; Events</a><a href="food.html">Food &amp; Bar</a><a href="prices.html">Prices &amp; Hours</a><a href="soldiers.html">Soldiers &amp; IDF</a><a href="camps.html">Camps</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="accessibility.html">Accessibility</a>
+</nav>
+
+<main>
+<section class="hero basalt" style="padding-top:7rem;min-height:55vh">
+  <div class="wrap">
+    <p class="script">No surprises at the door.</p>
+    <h1>Prices &amp; Hours</h1>
+    <p class="lead">Everything you can book on the day, with shoes, scoring and service included.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two" style="align-items:start">
+    <div class="board rv">
+      <h3>The board</h3>
+      <div class="r"><span>Bowling, per game per person (shoes included)</span><span>₪40 peak · ₪35 off-peak</span></div>
+      <div class="r"><span>3-Hour Power Play! (Sun–Thu 1:00–4:00 PM)</span><span>₪80 per person</span></div>
+      <div class="r"><span>VR Arena, one 15-minute game</span><span>₪45 per person</span></div>
+      <div class="r"><span>VR Arena, 3 games</span><span>₪110 per person</span></div>
+      <div class="r"><span>Laser Tag, one 30-minute game</span><span>₪45 per person</span></div>
+      <div class="r"><span>Laser Tag, 3 games</span><span>₪110 per person</span></div>
+      <p class="foot">Peak hours: Sunday to Thursday from 4:00 PM to close, summer Friday mornings, and winter Saturday nights. Off-peak: Sunday to Thursday, 1:00 to 4:00 PM.</p>
+    </div>
+
+    <div class="rv d1">
+      <p class="script">Summer or winter?</p>
+      <div style="display:flex;gap:.6rem;margin:.8rem 0 1.2rem;flex-wrap:wrap" role="group" aria-label="Season">
+        <button class="btn btn-g" data-season="summer" aria-pressed="true" style="color:var(--basalt)">Summer</button>
+        <button class="btn btn-g" data-season="winter" aria-pressed="false" style="color:var(--basalt)">Winter</button>
+      </div>
+      <table class="prices" aria-label="Opening hours">
+        <tr><th>Day</th><th>Hours</th></tr>
+        <tr><td>Sunday to Wednesday</td><td class="amt"><bdi>1:00 PM – 11:00 PM</bdi></td></tr>
+        <tr><td>Thursday</td><td class="amt"><bdi>1:00 PM – 1:00 AM</bdi></td></tr>
+        <tr><td>Friday</td><td class="amt"><span data-show="summer"><bdi>10:00 AM – 2:00 PM</bdi></span><span data-show="winter" style="display:none">Closed</span></td></tr>
+        <tr><td>Saturday</td><td class="amt"><span data-show="summer">Closed</span><span data-show="winter" style="display:none"><bdi>2 hours after sunset – 1:00 AM</bdi></span></td></tr>
+      </table>
+      <p class="note" style="margin-top:1rem;color:var(--muted)">We are closed on Shabbat and the chagim.</p>
+      <div style="margin-top:1.4rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-o" href="parties.html">Book a Party</a><a class="btn btn-g" href="contact.html">Ask a question</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html" style="color:#fff;justify-content:center"><img src="images/logo.jpg" alt="" style="border-color:#fff">GO.Land</a>
+  <p style="font-weight:800">Where Golanis Get Together</p>
+  <p class="small">GO.Land, Delek Mall, Katzrin</p>
+  <p><a href="tel:+972584976543">+972-58-497-6543</a> · <a href="https://wa.me/972584976543">WhatsApp</a> · <a href="mailto:alan@go-land.co.il">alan@go-land.co.il</a></p>
+  <p class="small"><a href="about.html">About Us</a> · <a href="soldiers.html">Soldiers &amp; IDF</a> · <a href="camps.html">Camps</a> · <a href="accessibility.html">Accessibility</a></p>
+</footer>
+<nav class="bottombar" aria-label="Quick actions"><a class="bb" href="parties.html">Book a Party</a><a href="prices.html">Prices</a><a class="wa" href="https://wa.me/972584976543">WhatsApp</a></nav>
+<script src="main.js"></script>
+</body>
+</html>
